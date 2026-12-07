@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>فروشگاه گل پریسان</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Tahoma, sans-serif;
+    background: #fff8fb;
+    color: #633d50;
+}
+
+header {
+    background: #f5d5e3;
+    text-align: center;
+    padding: 35px 15px;
+}
+
+header h1 {
+    color: #a83f70;
+}
+
+nav {
+    background: #fff;
+    padding: 18px;
+    text-align: center;
+    box-shadow: 0 2px 8px #ead9e2;
+}
+
+nav a {
+    color: #a83f70;
+    text-decoration: none;
+    margin: 10px;
+    font-weight: bold;
+}
+
+.welcome {
+    text-align: center;
+    padding: 55px 15px;
+    background: #fdeaf2;
+}
+
+section {
+    padding: 25px;
+    text-align: center;
+}
+
+.categories {
+    max-width: 600px;
+    margin: auto;
+}
+
+details {
+    background: white;
+    margin: 12px 0;
+    border-radius: 12px;
+    padding: 15px;
+    text-align: right;
+    box-shadow: 0 2px 8px #ead9e2;
+}
+
+summary {
+    color: #a83f70;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 17px;
+}
+
+.subcategory {
+    padding: 12px;
+    margin-top: 8px;
+    background: #fff0f6;
+    border-radius: 8px;
+}
+
+footer {
+    background: #f5d5e3;
+    padding: 20px;
+    text-align: center;
+    
+}
+.shop-layout {
+    display: flex;
+    flex-direction: row;
+    gap: 20px;
+    padding: 25px;
+    align-items: flex-start;
+}
+
+.sidebar {
+    width: 250px;
+    flex-shrink: 0;
+}
+
+.products-area {
+    flex: 1;
+    min-height: 300px;
+    background: white;
+    border-radius: 12px;
+    padding: 20px;
+}
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.product-card {
+    background: #fff8fb;
+    border-radius: 12px;
+    padding: 15px;
+    text-align: center;
+    box-shadow: 0 2px 8px #ead9e2;
+}
+
+.product-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: contain;
+}
+
+.product-card button {
+    background: #c75b88;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+.product-card {
+    background: white;
+    border-radius: 15px;
+    padding: 12px;
+    text-align: center;
+    box-shadow: 0 3px 10px #ead9e2;
+    transition: 0.3s;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+}
+
+.product-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: contain;
+    border-radius: 10px;
+}
+.product-card img {
+    cursor: zoom-in;
+}
+#imageModal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.85);
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    cursor: zoom-out;
+}
+
+#bigImage {
+    max-width: 90%;
+    max-height: 85vh;
+    border-radius: 15px;
+    object-fit: contain;
+}
+/* کدهای قبلی سایتت */
+
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.products-grid img {
+    width: 100%;
+    height: 230px;
+    object-fit: contain;
+    background: white;
+    border-radius: 12px;
+    padding: 10px;
+}
+.products-grid img {
+    width: 250px;
+    height: 230px;
+    object-fit: contain;
+    padding: 10px;
+    background: white;
+    border: 2px solid #f2dce7;
+    border-radius: 15px;
+    box-shadow: 0 3px 10px #ead9e2;
+}
+.products-area {
+    background-color: #fff0f6;
+    padding: 25px;
+    border-radius: 20px;
+}
+
+</style>
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🌸 فروشگاه گل پریسان 🌸</h1>
+    <p>زیبایی گل‌ها، هدیه‌ای از عشق</p>
+</header>
+
+<nav>
+    <a href="#home">صفحه اصلی</a>
+    <a href="#about">درباره ما</a>
+    <a href="#categories">دسته‌بندی گل‌ها</a>
+    <a href="#contact">تماس با ما</a>
+</nav>
+
+<section id="home" class="welcome">
+    <h2>به فروشگاه گل پریسان خوش آمدید</h2>
+    <p>زیباترین گل‌ها برای قشنگ‌تر کردن لحظه‌های شما 💗</p>
+</section>
+
+<section id="about">
+    <h2>درباره فروشگاه ما</h2>
+    <p>ما با عشق، زیباترین گل‌ها را برای شما آماده می‌کنیم.</p>
+</section>
+<section id="categories" class="shop-layout">
+
+  <aside class="sidebar">
+    <h2>دسته‌بندی محصولات 🌸</h2>
+   <details>
+    <summary>دسته گل بزرگ</summary>
+    <button type="button" onclick="filterProducts('shine')">✨ شاین</button>
+
+<button type="button" onclick="filterProducts('normal')">🌹 غیرشاین</button>
+</details>
+<details>
+    <summary>🌹 دسته گل یک شاخه</summary>
+
+    <button onclick="filterProducts('oneShine')">
+        ✨ شاین
+    </button>
+
+    <button onclick="filterProducts('oneNormal')">
+        🌹 غیرشاین
+    </button>
+</details>
+
+
+    <details>
+    <summary>🌷 دسته گل‌های مینی</summary>
+
+    <button onclick="filterProducts('miniShine')">
+        ✨ شاین
+    </button>
+
+    <button onclick="filterProducts('miniNormal')">
+        🌹 غیرشاین
+    </button>
+</details>
+
+<details>
+    <summary>🎁 باکس‌های مینی</summary>
+
+    <button onclick="filterProducts('boxShine')">
+        ✨ شاین
+    </button>
+
+    <button onclick="filterProducts('boxNormal')">
+        🌹 غیرشاین
+    </button>
+</details>
+
+    <details>
+        <summary>💐 دسته گل سه شاخه</summary>
+        <details>
+            <summary>✨ شاین</summary>
+        </details>
+        <details>
+            <summary>🌹 غیرشاین</summary>
+        </details>
+    </details>
+
+    <details>
+    <summary>🌸 دسته گل هفت شاخه</summary>
+
+    <button type="button" onclick="filterProducts('shine7')">
+        ✨ شاین
+    </button>
+
+    <button type="button" onclick="filterProducts('normal7')">
+        🌹 غیرشاین
+    </button>
+</details>
+<details>
+    <summary>🎁 باکس گل بزرگ</summary>
+    <button onclick="filterProducts('boxBigShine')">✨ شاین</button>
+    <button onclick="filterProducts('boxBigNormal')">🌹 غیرشاین</button>
+</details>
+
+<details>
+    <summary>🎀 باکس گل متوسط</summary>
+    <button onclick="filterProducts('boxMediumShine')">✨ شاین</button>
+    <button onclick="filterProducts('boxMediumNormal')">🌹 غیرشاین</button>
+</details>
+
+<details>
+    <summary>🌷 باکس گل مینی</summary>
+    <button onclick="filterProducts('boxMiniShine')">✨ شاین</button>
+    <button onclick="filterProducts('boxMiniNormal')">🌹 غیرشاین</button>
+</details>
+</aside>
+
+        
+
+    <main class="products-area">
+    <h2>محصولات فروشگاه 🌷</h2>
+<div class="products-grid">
+
+    <div id="noProducts" style="
+display:none;
+grid-column:1 / -1;
+width:100%;
+text-align:center;
+color:red;
+font-size:30px;
+font-weight:bold;
+padding:50px 0;
+box-sizing:border-box;">
+محصولی یافت نشد
+</div>
+    <div class="product-card" data-type="shine">
+        <img src="images/Rose1.jpg" width="250" onclick="showImage(this.src)">
+    </div>
+
+    <div class="product-card" data-type="shine">
+        <img src="images/Rose2.jpg" width="250" onclick="showImage(this.src)">
+    </div>
+
+    <div class="product-card" data-type="shine">
+        <img src="images/Rose3.jpg" width="250" onclick="showImage(this.src)">
+    </div>
+
+    <div class="product-card" data-type="shine">
+        <img src="images/Rose4.jpg" width="250" onclick="showImage(this.src)">
+    </div>
+
+    <div class="product-card" data-type="shine">
+        <img src="images/Rose5.jpg" width="250" onclick="showImage(this.src)">
+    </div>
+
+    <div class="product-card" data-type="shine">
+        <img src="images/Rose6.jpg" width="250" onclick="showImage(this.src)">
+    </div>
+
+    <div class="product-card" data-type="normal">
+        <img src="images/Rose7.jpg" width="250" onclick="showImage(this.src)">
+    </div>
+
+    <div class="product-card" data-type="normal">
+        <img src="images/Rose8.jpg" width="250" onclick="showImage(this.src)">
+    </div>
+    <div class="product-card" data-type="normal">
+        <img src="images/Rose9.jpg" width="250" onclick="showImage(this.src)">
+    </div>
+
+    <div class="product-card" data-type="normal">
+        <img src="images/Rose10.jpg" width="250" onclick="showImage(this.src)">
+    </div>
+
+    <div class="product-card" data-type="normal">
+        <img src="images/Rose11.jpg" width="250" onclick="showImage(this.src)">
+    </div>
+
+    <div class="product-card" data-type="normal">
+        <img src="images/Rose12.jpg" width="250" onclick="showImage(this.src)">
+    </div>
+    <div class="product-card" data-type="normal">
+        <img src="images/Rose12.jpg" width="250" onclick="showImage(this.src)">
+    </div>
+    <div class="product-card" data-type="miniNormal">
+    <img src="images/Rose13.jpg" width="250" onclick="showImage(this.src)">
+</div>
+    <div class="product-card" data-type="miniNormal">
+    <img src="images/Rose14.jpg" width="250" onclick="showImage(this.src)">
+</div>
+    <div class="product-card" data-type="oneNormal">
+        <img src="images/Rose15.jpg" width="250" onclick="showImage(this.src)">
+    </div>
+    <div class="product-card" data-type="oneNormal">
+        <img src="images/Rose16.jpg" width="250" onclick="showImage(this.src)">
+    </div>
+    <div class="product-card" data-type="oneNormal">
+        <img src="images/Rose17.jpg" width="250" onclick="showImage(this.src)">
+    </div>
+    <div class="product-card" data-type="normal">
+        <img src="images/Rose18.jpg" width="250" onclick="showImage(this.src)">
+    </div>
+    <div class="product-card" data-type="normal">
+        <img src="images/Rose19.jpg" width="250" onclick="showImage(this.src)">
+    </div>
+    <div class="product-card" data-type="normal">
+        <img src="images/Rose20.jpg" width="250" onclick="showImage(this.src)">
+    </div>
+    <div class="product-card" data-type="normal">
+        <img src="images/Rose21.jpg" width="250" onclick="showImage(this.src)">
+    </div>
+    <div class="product-card" data-type="normal">
+        <img src="images/Rose22.jpg" width="250" onclick="showImage(this.src)">
+    </div>
+    <div class="product-card" data-type="normal">
+        <img src="images/Rose23.jpg" width="250" onclick="showImage(this.src)">
+    </div>
+     <div class="product-card" data-type="shine7">
+    <img src="images/Rose24.jpg" width="250" onclick="showImage(this.src)">
+</div>
+
+<div class="product-card" data-type="normal7">
+    <img src="images/Rose25.jpg" width="250" onclick="showImage(this.src)">
+</div>
+
+<div class="product-card" data-type="normal7">
+    <img src="images/Rose26.jpg" width="250" onclick="showImage(this.src)">
+</div>
+
+<div class="product-card" data-type="normal7">
+    <img src="images/Rose27.jpg" width="250" onclick="showImage(this.src)">
+</div>
+
+<div class="product-card" data-type="shine7">
+    <img src="images/Rose28.jpg" width="250" onclick="showImage(this.src)">
+</div>
+
+<div class="product-card" data-type="normal7">
+    <img src="images/Rose29.jpg" width="250" onclick="showImage(this.src)">
+</div>
+
+<div class="product-card" data-type="normal7">
+    <img src="images/Rose30.jpg" width="250" onclick="showImage(this.src)">
+</div>
+
+<div class="product-card" data-type="shine7">
+    <img src="images/Rose31.jpg" width="250" onclick="showImage(this.src)">
+</div>
+
+<div class="product-card" data-type="normal7">
+    <img src="images/Rose32.jpg" width="250" onclick="showImage(this.src)">
+</div>
+    
+<div class="product-card" data-type="boxMiniNormal">
+    <img src="images/Rose33.jpg" width="250" onclick="showImage(this.src)">
+</div>
+
+<div class="product-card" data-type="boxMiniNormal">
+    <img src="images/Rose34.jpg" width="250" onclick="showImage(this.src)">
+</div>
+
+<div class="product-card" data-type="boxMiniNormal">
+    <img src="images/Rose35.jpg" width="250" onclick="showImage(this.src)">
+</div>
+
+<div class="product-card" data-type="boxMiniNormal">
+    <img src="images/Rose36.jpg" width="250" onclick="showImage(this.src)">
+</div>
+
+<div class="product-card" data-type="boxMiniNormal">
+    <img src="images/Rose37.jpg" width="250" onclick="showImage(this.src)">
+</div>
+
+<div class="product-card" data-type="boxMiniNormal">
+    <img src="images/Rose38.jpg" width="250" onclick="showImage(this.src)">
+</div>
+
+<div class="product-card" data-type="boxMiniNormal">
+    <img src="images/Rose39.jpg" width="250" onclick="showImage(this.src)">
+</div>
+
+<div class="product-card" data-type="boxMiniNormal">
+    <img src="images/Rose40.jpg" width="250" onclick="showImage(this.src)">
+</div>
+</div>
+
+    
+       
+   
+</main>
+<script>
+function filterProducts(type) {
+    const cards = document.querySelectorAll(".product-card");
+    const message = document.getElementById("noProducts");
+
+    cards.forEach(card => {
+        card.style.display =
+            card.getAttribute("data-type") === type ? "block" : "none";
+    });
+
+    if (message) {
+        message.style.display =
+            ["miniShine", "oneShine", "threeShine", "boxMiniShine"].includes(type)
+            ? "block" : "none";
+    }
+}
+</script>
+
+</div>
+
+   
+
+</div>
+    </main>
+
+</section>
+
+<section id="contact">
+    <h2>تماس با ما</h2>
+    <p>اطلاعات تماس فروشگاه به‌زودی اضافه می‌شود.</p>
+</section>
+
+<footer>
+    فروشگاه گل پریسان 💗
+</footer>
+<div id="imageModal" onclick="this.style.display='none'">
+    <img id="bigImage">
+</div>
+
+<script>
+function showImage(src) {
+    document.getElementById("bigImage").src = src;
+    document.getElementById("imageModal").style.display = "flex";
+}
+</script>
+<script>
+function filterProducts(type) {
+    const cards = document.querySelectorAll(".product-card");
+    const message = document.getElementById("noProducts");
+
+    cards.forEach(card => {
+        card.style.display =
+            card.dataset.type === type ? "block" : "none";
+    });
+
+    if (message) {
+        if (type === "miniShine" || type === "oneShine") {
+    message.style.display = "block";
+} else {
+    message.style.display = "none";
+}
+       
+    }
+}
+</script>
+</body>
+</html>
