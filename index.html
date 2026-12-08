@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>فروشگاه گل پریسان</title>
@@ -264,26 +265,16 @@ footer {
 </details>
 
 <details>
-    <summary>🎁 باکس‌های مینی</summary>
+    <summary>💐 دسته گل سه شاخه</summary>
 
-    <button onclick="filterProducts('boxShine')">
+    <button onclick="filterProducts('threeShine')">
         ✨ شاین
     </button>
 
-    <button onclick="filterProducts('boxNormal')">
+    <button onclick="filterProducts('threeNormal')">
         🌹 غیرشاین
     </button>
 </details>
-
-    <details>
-        <summary>💐 دسته گل سه شاخه</summary>
-        <details>
-            <summary>✨ شاین</summary>
-        </details>
-        <details>
-            <summary>🌹 غیرشاین</summary>
-        </details>
-    </details>
 
     <details>
     <summary>🌸 دسته گل هفت شاخه</summary>
@@ -293,6 +284,17 @@ footer {
     </button>
 
     <button type="button" onclick="filterProducts('normal7')">
+        🌹 غیرشاین
+    </button>
+</details>
+<details>
+    <summary>🎁 باکس‌های مینی</summary>
+
+    <button onclick="filterProducts('boxMiniShine')">
+        ✨ شاین
+    </button>
+
+    <button onclick="filterProducts('boxMiniNormal')">
         🌹 غیرشاین
     </button>
 </details>
@@ -309,9 +311,14 @@ footer {
 </details>
 
 <details>
-    <summary>🌷 باکس گل مینی</summary>
-    <button onclick="filterProducts('boxMiniShine')">✨ شاین</button>
-    <button onclick="filterProducts('boxMiniNormal')">🌹 غیرشاین</button>
+    <summary>🧺 باکس‌های سبدی</summary>
+    <button onclick="filterProducts('basket')">نمایش باکس‌های سبدی</button>
+</details>
+
+<details>
+    <summary>🎁 باکس‌های مناسبتی</summary>
+    <button onclick="filterProducts('occasionWith')">🍫 با خوراکی</button>
+    <button onclick="filterProducts('occasionWithout')">🎁 بدون خوراکی</button>
 </details>
 </aside>
 
@@ -397,24 +404,40 @@ box-sizing:border-box;">
     <div class="product-card" data-type="oneNormal">
         <img src="images/Rose17.jpg" width="250" onclick="showImage(this.src)">
     </div>
-    <div class="product-card" data-type="normal">
-        <img src="images/Rose18.jpg" width="250" onclick="showImage(this.src)">
+    <div class="product-card" data-type="oneNormal">
+    <img src="images/Rose70.jpg" width="250" onclick="showImage(this.src)">
+</div>
+    <div class="product-card" data-type="oneNormal">
+        <img src="images/Rose41.jpg" width="250" onclick="showImage(this.src)">
     </div>
-    <div class="product-card" data-type="normal">
-        <img src="images/Rose19.jpg" width="250" onclick="showImage(this.src)">
+    <div class="product-card" data-type="oneNormal">
+        <img src="images/Rose42.jpg" width="250" onclick="showImage(this.src)">
     </div>
-    <div class="product-card" data-type="normal">
-        <img src="images/Rose20.jpg" width="250" onclick="showImage(this.src)">
-    </div>
-    <div class="product-card" data-type="normal">
-        <img src="images/Rose21.jpg" width="250" onclick="showImage(this.src)">
-    </div>
-    <div class="product-card" data-type="normal">
-        <img src="images/Rose22.jpg" width="250" onclick="showImage(this.src)">
-    </div>
-    <div class="product-card" data-type="normal">
+<div class="product-card" data-type="threeNormal">
+    <img src="images/Rose18.jpg" width="250" onclick="showImage(this.src)">
+</div>
+
+<div class="product-card" data-type="threeNormal">
+    <img src="images/Rose19.jpg" width="250" onclick="showImage(this.src)">
+</div>
+
+<div class="product-card" data-type="threeNormal">
+    <img src="images/Rose20.jpg" width="250" onclick="showImage(this.src)">
+</div>
+
+<div class="product-card" data-type="threeNormal">
+    <img src="images/Rose21.jpg" width="250" onclick="showImage(this.src)">
+</div>
+
+<div class="product-card" data-type="threeNormal">
+    <img src="images/Rose22.jpg" width="250" onclick="showImage(this.src)">
+</div>
+    <div class="product-card" data-type="threeShine">
         <img src="images/Rose23.jpg" width="250" onclick="showImage(this.src)">
     </div>
+    <div class="product-card" data-type="threeNormal">
+    <img src="images/Rose71.jpg" width="250" onclick="showImage(this.src)">
+</div>
      <div class="product-card" data-type="shine7">
     <img src="images/Rose24.jpg" width="250" onclick="showImage(this.src)">
 </div>
@@ -446,11 +469,10 @@ box-sizing:border-box;">
 <div class="product-card" data-type="shine7">
     <img src="images/Rose31.jpg" width="250" onclick="showImage(this.src)">
 </div>
-
 <div class="product-card" data-type="normal7">
-    <img src="images/Rose32.jpg" width="250" onclick="showImage(this.src)">
+    <img src="images/rose32.jpg" width="250" onclick="showImage(this.src)">
 </div>
-    
+
 <div class="product-card" data-type="boxMiniNormal">
     <img src="images/Rose33.jpg" width="250" onclick="showImage(this.src)">
 </div>
@@ -482,6 +504,198 @@ box-sizing:border-box;">
 <div class="product-card" data-type="boxMiniNormal">
     <img src="images/Rose40.jpg" width="250" onclick="showImage(this.src)">
 </div>
+<div class="product-card" data-type="boxBigNormal">
+    <img src="images/Rose43.jpg" width="250" onclick="showImage(this.src)">
+</div>
+
+<div class="product-card" data-type="boxBigNormal">
+    <img src="images/Rose44.jpg" width="250" onclick="showImage(this.src)">
+</div>
+
+<div class="product-card" data-type="boxBigNormal">
+    <img src="images/Rose45.jpg" width="250" onclick="showImage(this.src)">
+</div>
+
+<div class="product-card" data-type="boxBigNormal">
+    <img src="images/Rose46.jpg" width="250" onclick="showImage(this.src)">
+</div>
+
+<div class="product-card" data-type="boxBigNormal">
+    <img src="images/Rose47.jpg" width="250" onclick="showImage(this.src)">
+</div>
+
+<div class="product-card" data-type="boxBigNormal">
+    <img src="images/Rose48.jpg" width="250" onclick="showImage(this.src)">
+</div>
+<div class="product-card" data-type="boxMediumNormal">
+    <img src="images/Rose49.jpg" width="250" onclick="showImage(this.src)">
+</div>
+<div class="product-card" data-type="boxMediumNormal">
+    <img src="images/Rose50.jpg" width="250" onclick="showImage(this.src)">
+</div>
+<div class="product-card" data-type="boxMediumNormal">
+    <img src="images/Rose51.jpg" width="250" onclick="showImage(this.src)">
+</div>
+<div class="product-card" data-type="boxMediumNormal">
+    <img src="images/Rose52.jpg" width="250" onclick="showImage(this.src)">
+</div>
+<div class="product-card" data-type="boxMediumNormal">
+    <img src="images/Rose53.jpg" width="250" onclick="showImage(this.src)">
+</div>
+<div class="product-card" data-type="boxMediumNormal">
+    <img src="images/Rose57.jpg" width="250" onclick="showImage(this.src)">
+</div>
+<div class="product-card" data-type="boxMediumNormal">
+    <img src="images/Rose58.jpg" width="250" onclick="showImage(this.src)">
+</div>
+<div class="product-card" data-type="boxMediumNormal">
+    <img src="images/Rose59.jpg" width="250" onclick="showImage(this.src)">
+</div>
+<div class="product-card" data-type="boxMediumNormal">
+    <img src="images/Rose61.jpg" width="250" onclick="showImage(this.src)">
+</div>
+<div class="product-card" data-type="boxMediumNormal">
+    <img src="images/Rose62.jpg" width="250" onclick="showImage(this.src)">
+</div>
+<div class="product-card" data-type="boxMediumNormal">
+    <img src="images/Rose64.jpg" width="250" onclick="showImage(this.src)">
+</div>
+<div class="product-card" data-type="boxMediumShine">
+    <img src="images/Rose54.jpg" width="250" onclick="showImage(this.src)">
+</div>
+
+<div class="product-card" data-type="boxMediumShine">
+    <img src="images/Rose55.jpg" width="250" onclick="showImage(this.src)">
+</div>
+
+<div class="product-card" data-type="boxMediumShine">
+    <img src="images/Rose56.jpg" width="250" onclick="showImage(this.src)">
+</div>
+
+<div class="product-card" data-type="boxMediumShine">
+    <img src="images/Rose60.jpg" width="250" onclick="showImage(this.src)">
+</div>
+
+<div class="product-card" data-type="boxMediumShine">
+    <img src="images/Rose63.jpg" width="250" onclick="showImage(this.src)">
+</div>
+<div class="product-card" data-type="basket">
+    <img src="images/Rose65.jpg" width="250" onclick="showImage(this.src)">
+</div>
+
+<div class="product-card" data-type="basket">
+    <img src="images/Rose66.jpg" width="250" onclick="showImage(this.src)">
+</div>
+
+<div class="product-card" data-type="basket">
+    <img src="images/Rose67.jpg" width="250" onclick="showImage(this.src)">
+</div>
+
+<div class="product-card" data-type="basket">
+    <img src="images/Rose68.jpg" width="250" onclick="showImage(this.src)">
+</div>
+
+<div class="product-card" data-type="basket">
+    <img src="images/Rose69.jpg" width="250" onclick="showImage(this.src)">
+</div>
+<div class="product-card" data-type="occasionWithout">
+    <img src="images/Rose72.jpg" width="250" onclick="showImage(this.src)">
+</div>
+
+<div class="product-card" data-type="occasionWithout">
+    <img src="images/Rose73.jpg" width="250" onclick="showImage(this.src)">
+</div>
+
+<div class="product-card" data-type="occasionWithout">
+    <img src="images/Rose74.jpg" width="250" onclick="showImage(this.src)">
+</div>
+
+<div class="product-card" data-type="occasionWithout">
+    <img src="images/Rose75.jpg" width="250" onclick="showImage(this.src)">
+</div>
+
+<div class="product-card" data-type="occasionWithout">
+    <img src="images/Rose76.jpg" width="250" onclick="showImage(this.src)">
+</div>
+
+<div class="product-card" data-type="occasionWithout">
+    <img src="images/Rose77.jpg" width="250" onclick="showImage(this.src)">
+</div>
+
+<div class="product-card" data-type="occasionWithout">
+    <img src="images/Rose78.jpg" width="250" onclick="showImage(this.src)">
+</div>
+
+<div class="product-card" data-type="occasionWithout">
+    <img src="images/Rose79.jpg" width="250" onclick="showImage(this.src)">
+</div>
+
+<div class="product-card" data-type="occasionWithout">
+    <img src="images/Rose80.jpg" width="250" onclick="showImage(this.src)">
+</div>
+
+<div class="product-card" data-type="occasionWithout">
+    <img src="images/Rose81.jpg" width="250" onclick="showImage(this.src)">
+</div>
+
+<div class="product-card" data-type="occasionWithout">
+    <img src="images/Rose82.jpg" width="250" onclick="showImage(this.src)">
+</div>
+
+<div class="product-card" data-type="occasionWithout">
+    <img src="images/Rose83.jpg" width="250" onclick="showImage(this.src)">
+</div>
+<div class="product-card" data-type="occasionWithout">
+    <img src="images/Rose84.jpg" width="250" onclick="showImage(this.src)">
+</div>
+<div class="product-card" data-type="occasionWith">
+    <img src="images/Rose85.jpg" width="250" onclick="showImage(this.src)">
+</div>
+
+<div class="product-card" data-type="occasionWith">
+    <img src="images/Rose86.jpg" width="250" onclick="showImage(this.src)">
+</div>
+
+<div class="product-card" data-type="occasionWith">
+    <img src="images/Rose87.jpg" width="250" onclick="showImage(this.src)">
+</div>
+
+<div class="product-card" data-type="occasionWith">
+    <img src="images/Rose88.jpg" width="250" onclick="showImage(this.src)">
+</div>
+
+<div class="product-card" data-type="occasionWith">
+    <img src="images/Rose89.jpg" width="250" onclick="showImage(this.src)">
+</div>
+
+<div class="product-card" data-type="occasionWith">
+    <img src="images/Rose90.jpg" width="250" onclick="showImage(this.src)">
+</div>
+
+<div class="product-card" data-type="occasionWith">
+    <img src="images/Rose91.jpg" width="250" onclick="showImage(this.src)">
+</div>
+
+<div class="product-card" data-type="occasionWith">
+    <img src="images/Rose92.jpg" width="250" onclick="showImage(this.src)">
+</div>
+
+<div class="product-card" data-type="occasionWith">
+    <img src="images/Rose93.jpg" width="250" onclick="showImage(this.src)">
+</div>
+
+<div class="product-card" data-type="occasionWith">
+    <img src="images/Rose94.jpg" width="250" onclick="showImage(this.src)">
+</div>
+
+<div class="product-card" data-type="occasionWith">
+    <img src="images/Rose95.jpg" width="250" onclick="showImage(this.src)">
+</div>
+
+<div class="product-card" data-type="occasionWith">
+    <img src="images/Rose96.jpg" width="250" onclick="showImage(this.src)">
+</div>
+
 </div>
 
     
@@ -492,16 +706,19 @@ box-sizing:border-box;">
 function filterProducts(type) {
     const cards = document.querySelectorAll(".product-card");
     const message = document.getElementById("noProducts");
+    let found = 0;
 
     cards.forEach(card => {
-        card.style.display =
-            card.getAttribute("data-type") === type ? "block" : "none";
+        if (card.getAttribute("data-type") === type) {
+            card.style.display = "block";
+            found++;
+        } else {
+            card.style.display = "none";
+        }
     });
 
     if (message) {
-        message.style.display =
-            ["miniShine", "oneShine", "threeShine", "boxMiniShine"].includes(type)
-            ? "block" : "none";
+        message.style.display = found === 0 ? "block" : "none";
     }
 }
 </script>
@@ -544,7 +761,8 @@ function filterProducts(type) {
     });
 
     if (message) {
-        if (type === "miniShine" || type === "oneShine") {
+        if (type === "miniShine" || type === "oneShine" || type === "boxMiniShine"|| 
+        type==="boxBigShine") {
     message.style.display = "block";
 } else {
     message.style.display = "none";
