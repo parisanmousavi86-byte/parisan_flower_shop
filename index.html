@@ -891,11 +891,7 @@ function filterProducts(type) {
 
 </div>
 <script>
-function sendOrder() {
-    var name = document.getElementById("customer-name").value;
-    var phone = document.getElementById("customer-phone").value;
-    var address = document.getElementById("customer-address").value;
-    var description = document.getElementById("customer-description").value;
+
 
     
     if (name === "" || phone === "" || address === "") { 
@@ -910,7 +906,7 @@ function sendOrder() {
     console.log("تابع ارسال سفارش اجرا شد");
 
     document.getElementById("success-message").style.display = "block";
-}
+
 </script>
 </body>
 </html>
