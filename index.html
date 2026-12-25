@@ -8,11 +8,14 @@
 
 <style>
 body {
+
     margin: 0;
     font-family: Tahoma, sans-serif;
     background: #fff8fb;
     color: #633d50;
+    
 }
+
 
 header {
     background: #f5d5e3;
@@ -201,12 +204,22 @@ footer {
     padding: 25px;
     border-radius: 20px;
 }
-
+.product-card button {
+    display: block;
+    margin: 10px auto;
+    padding: 10px 15px;
+    background-color: #e879a5;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
 </style>
 </style>
 </head>
 
 <body>
+   
 
 <header>
     <h1>🌸 فروشگاه گل پریسان 🌸</h1>
@@ -219,7 +232,6 @@ footer {
     <a href="#categories">دسته‌بندی گل‌ها</a>
     <a href="#contact">تماس با ما</a>
 </nav>
-
 <section id="home" class="welcome">
     <h2>به فروشگاه گل پریسان خوش آمدید</h2>
     <p>زیباترین گل‌ها برای قشنگ‌تر کردن لحظه‌های شما 💗</p>
@@ -320,7 +332,141 @@ footer {
     <button onclick="filterProducts('occasionWith')">🍫 با خوراکی</button>
     <button onclick="filterProducts('occasionWithout')">🎁 بدون خوراکی</button>
 </details>
+<h2>سبد خرید من 🛒</h2>
+<div id="cart-items">سبد خرید خالی است</div>
+<button onclick="showOrderForm()">ثبت سفارش</button>
+
+
+
+<footer>
+    فروشگاه گل پریسان 💗
+</footer>
+<div id="imageModal" onclick="this.style.display='none'">
+    <img id="bigImage">
+</div>
+
+<script>
+function showImage(src) {
+    document.getElementById("bigImage").src = src;
+    document.getElementById("imageModal").style.display = "flex";
+}
+</script>
+<script>
+function filterProducts(type) {
+    const cards = document.querySelectorAll(".product-card");
+    const message = document.getElementById("noProducts");
+
+    cards.forEach(card => {
+        card.style.display =
+            card.dataset.type === type ? "block" : "none";
+    });
+
+    if (message) {
+        if (type === "miniShine" || type === "oneShine" || type === "boxMiniShine"|| 
+        type==="boxBigShine") {
+    message.style.display = "block";
+} else {
+    message.style.display = "none";
+}
+       
+    }
+}
+
+</script>
+<script>
+var cart = [];
+
+function addToCart(card) {
+    var img = card.querySelector("img");
+
+    if (cart.includes(img.src)) {
+        alert("این محصول قبلاً به سبد خرید اضافه شده است");
+        return;
+    }
+
+    cart.push(img.src);
+    showCart();
+}
+
+function removeFromCart(src) {
+    cart = cart.filter(function(item) {
+        return item !== src;
+    });
+
+    showCart();
+}
+
+function showCart() {
+    var box = document.getElementById("cart-items");
+    box.innerHTML = "";
+
+    cart.forEach(function(src) {
+        var div = document.createElement("div");
+        var img = document.createElement("img");
+
+        img.src = src;
+        img.width = 100;
+
+        var button = document.createElement("button");
+        button.innerText = "حذف";
+
+        button.onclick = function() {
+            removeFromCart(src);
+        };
+
+        div.appendChild(img);
+        div.appendChild(button);
+        box.appendChild(div);
+    });
+
+    if (cart.length === 0) {
+        box.innerText = "سبد خرید شما خالی است";
+    }
+}
+</script>
+
+
+<div id="order-form" style="display:block; padding:20px; background:#ffe4ec; border-radius:12px;">
+
+<h3>ثبت سفارش 🌸</h3>
+
+<input type="text" id="customer-name" placeholder="نام و نام خانوادگی">
+
+<br><br>
+
+<input type="tel" id="customer-phone" placeholder="شماره تماس">
+
+<br><br>
+
+<textarea id="customer-address" placeholder="آدرس"></textarea>
+
+<br><br>
+
+<textarea id="customer-description" placeholder="توضیحات سفارش"></textarea>
+
+<br><br>
+
+<button onclick="sendOrder()">ارسال سفارش</button>
+
+</div>
+
+
+<script>
+function showOrderForm() {
+    alert(
+    "نام: " + name +
+    "\nشماره تماس: " + phone +
+    "\nآدرس: " + address +
+    "\nتوضیحات: " + description +
+    "\nتعداد محصولات: " + cart.length
+);
+    document.getElementById("order-form").style.display = "block";
+}
+</script>
+
+
 </aside>
+
 
         
 
@@ -342,7 +488,9 @@ box-sizing:border-box;">
 </div>
     <div class="product-card" data-type="shine">
         <img src="images/Rose1.jpg" width="250" onclick="showImage(this.src)">
+     
     </div>
+    
 
     <div class="product-card" data-type="shine">
         <img src="images/Rose2.jpg" width="250" onclick="showImage(this.src)">
@@ -696,8 +844,22 @@ box-sizing:border-box;">
     <img src="images/Rose96.jpg" width="250" onclick="showImage(this.src)">
 </div>
 
+
 </div>
 
+<script>
+document.querySelectorAll(".product-card").forEach(function(card) {
+    var button = document.createElement("button");
+
+    button.innerText = "افزودن به سبد خرید 🛒";
+
+    button.onclick = function() {
+        addToCart(card);
+    };
+
+    card.appendChild(button);
+});
+</script>
     
        
    
@@ -722,53 +884,32 @@ function filterProducts(type) {
     }
 }
 </script>
-
 </div>
-
-   
-
 </div>
     </main>
-
 </section>
 
-<section id="contact">
-    <h2>تماس با ما</h2>
-    <p>اطلاعات تماس فروشگاه به‌زودی اضافه می‌شود.</p>
-</section>
-
-<footer>
-    فروشگاه گل پریسان 💗
-</footer>
-<div id="imageModal" onclick="this.style.display='none'">
-    <img id="bigImage">
 </div>
-
 <script>
-function showImage(src) {
-    document.getElementById("bigImage").src = src;
-    document.getElementById("imageModal").style.display = "flex";
-}
-</script>
-<script>
-function filterProducts(type) {
-    const cards = document.querySelectorAll(".product-card");
-    const message = document.getElementById("noProducts");
+function sendOrder() {
+    var name = document.getElementById("customer-name").value;
+    var phone = document.getElementById("customer-phone").value;
+    var address = document.getElementById("customer-address").value;
+    var description = document.getElementById("customer-description").value;
 
-    cards.forEach(card => {
-        card.style.display =
-            card.dataset.type === type ? "block" : "none";
-    });
-
-    if (message) {
-        if (type === "miniShine" || type === "oneShine" || type === "boxMiniShine"|| 
-        type==="boxBigShine") {
-    message.style.display = "block";
-} else {
-    message.style.display = "none";
-}
-       
+    
+    if (name === "" || phone === "" || address === "") { 
+        alert("لطفاً نام، شماره تماس و آدرس را وارد کنید");
+        return;
     }
+
+    if (cart.length === 0) {
+        alert("لطفاً ابتدا محصولی به سبد خرید اضافه کنید");
+        return;
+    }
+    console.log("تابع ارسال سفارش اجرا شد");
+
+    document.getElementById("success-message").style.display = "block";
 }
 </script>
 </body>
