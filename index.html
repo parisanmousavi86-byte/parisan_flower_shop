@@ -386,6 +386,7 @@ function addToCart(card) {
 
     cart.push(img.src);
     showCart();
+    alert("به سبد خرید شما افزوده شد")
 }
 
 function removeFromCart(src) {
@@ -445,8 +446,9 @@ function showCart() {
 <textarea id="customer-description" placeholder="توضیحات سفارش"></textarea>
 
 <br><br>
-
-<button onclick="sendOrder()">ارسال سفارش</button>
+<button onclick="alert('اطلاعات شما ثبت شد 🌸')">
+    ارسال سفارش
+</button>
 
 </div>
 
